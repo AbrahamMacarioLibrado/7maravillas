@@ -67,6 +67,21 @@
         .social-icons { display:flex; gap:15px; margin-top:20px; }
         .social-icons a { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:var(--card-bg); color:var(--text-light); transition: all .3s ease; }
         .copyright { text-align:center; margin-top:50px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); color:var(--text-muted); font-size:.9rem; }
+        
+        /* Estilos para el panel de administración */
+        .admin-panel { background: var(--card-bg); border-radius: 10px; padding: 30px; margin: 30px 0; border: 1px solid rgba(212,175,55,0.3); }
+        .admin-panel h3 { color: var(--gold); margin-bottom: 25px; }
+        .admin-controls { margin-bottom: 30px; }
+        .admin-form { background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--text-light); }
+        .form-control { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid rgba(212,175,55,0.3); background: rgba(0,0,0,0.3); color: var(--text-light); }
+        .btn-danger { background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+        .btn-danger:hover { background: #c82333; }
+        .admin-actions { display: flex; gap: 10px; }
+        .admin-only { display: none; }
+        .admin-logged-in .admin-only { display: block; }
+        
         @media (max-width:768px) { .hero-title { font-size:2.5rem; } .hero-subtitle { font-size:1.2rem; } }
     </style>
 </head>
@@ -85,6 +100,7 @@
                     <li class="nav-item"><a class="nav-link" href="#maravillas">Maravillas</a></li>
                     <li class="nav-item"><a class="nav-link" href="#viajes">Viajes</a></li>
                     <li class="nav-item"><a class="nav-link" href="#rutas">Rutas</a></li>
+                    <li class="nav-item"><a class="nav-link admin-only" href="#admin">Panel Admin</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
                 </ul>
 
@@ -119,134 +135,53 @@
     <!-- Maravillas en Cards -->
     <section class="container py-5" id="maravillas">
         <h2 class="section-title">Las 7 Maravillas</h2>
-        <div class="row">
-            <!-- (cards como en tu HTML original; por brevedad se mantienen iguales) -->
-            <!-- Chichén Itzá -->
-            <div class="col-md-6 col-lg-4">
-                <div class="wonder-card">
-                    <div class="card-image">
-                        <img src="1.jpg" alt="Chichén Itzá">
-                        <div class="card-overlay"><h5>Chichén Itzá</h5><p>México</p></div>
-                        <div class="card-number">1</div>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text">Antigua ciudad maya famosa por su pirámide escalonada "El Castillo".</p>
-                        <ul class="feature-list">
-                            <li>Construida entre los años 800 y 1100 d.C.</li>
-                            <li>Centro ceremonial y político de la civilización maya</li>
-                            <li>Declarada Patrimonio de la Humanidad por la UNESCO</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- Resto de cards (Cristo, Coliseo, Muralla, Machu Picchu, Petra, Taj Mahal) -->
-            <!-- ... repite las secciones de tu HTML original para cada maravilla ... -->
-            <!-- Para no alargar demasiado, incluyo los demás tal cual estaban en tu HTML original -->
-            <div class="col-md-6 col-lg-4">
-                <div class="wonder-card">
-                    <div class="card-image">
-                        <img src="https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cristo Redentor">
-                        <div class="card-overlay"><h5>Cristo Redentor</h5><p>Brasil</p></div>
-                        <div class="card-number">2</div>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text">Estatua de Jesús de Nazaret en Río de Janeiro.</p>
-                        <ul class="feature-list">
-                            <li>30 metros de altura sobre un pedestal de 8 metros</li>
-                            <li>Construida entre 1926 y 1931</li>
-                            <li>Símbolo del cristianismo y de la ciudad de Río de Janeiro</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <div class="row" id="wonders-container">
+            <!-- Las maravillas se cargarán dinámicamente aquí -->
+        </div>
+    </section>
 
-            <div class="col-md-6 col-lg-4">
-                <div class="wonder-card">
-                    <div class="card-image">
-                        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coliseo Romano">
-                        <div class="card-overlay"><h5>Coliseo Romano</h5><p>Italia</p></div>
-                        <div class="card-number">3</div>
+    <!-- Panel de Administración -->
+    <section class="container admin-only" id="admin">
+        <div class="admin-panel">
+            <h3>Panel de Administración</h3>
+            
+            <div class="admin-controls">
+                <h4>Agregar Nueva Maravilla</h4>
+                <form id="add-wonder-form" class="admin-form">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="wonder-name">Nombre</label>
+                                <input type="text" id="wonder-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="wonder-country">País</label>
+                                <input type="text" id="wonder-country" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="wonder-image">URL de la Imagen</label>
+                                <input type="url" id="wonder-image" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="wonder-description">Descripción</label>
+                                <textarea id="wonder-description" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="wonder-features">Características (una por línea)</label>
+                                <textarea id="wonder-features" class="form-control" rows="3" required></textarea>
+                            </div>
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <p class="card-text">Anfiteatro del Imperio Romano.</p>
-                        <ul class="feature-list">
-                            <li>Capacidad para 50,000 espectadores</li>
-                            <li>Escenario de luchas de gladiadores y espectáculos públicos</li>
-                            <li>Uno de los monumentos más famosos de la antigüedad clásica</li>
-                        </ul>
-                    </div>
-                </div>
+                    <button type="submit" class="btn btn-gold">Agregar Maravilla</button>
+                </form>
             </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="wonder-card">
-                    <div class="card-image">
-                        <img src="https://images.unsplash.com/photo-1518638150340-f706e86654de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gran Muralla China">
-                        <div class="card-overlay"><h5>Gran Muralla China</h5><p>China</p></div>
-                        <div class="card-number">4</div>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text">Fortificación china construida entre el siglo V a.C. y el siglo XVI.</p>
-                        <ul class="feature-list">
-                            <li>Más de 21,000 km de longitud</li>
-                            <li>Estructura arquitectónica masiva</li>
-                            <li>Visible desde el espacio (mito popular)</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="wonder-card">
-                    <div class="card-image">
-                        <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Machu Picchu">
-                        <div class="card-overlay"><h5>Machu Picchu</h5><p>Perú</p></div>
-                        <div class="card-number">5</div>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text">Antigua ciudad inca en los Andes.</p>
-                        <ul class="feature-list">
-                            <li>Ubicada a 2,430 metros sobre el nivel del mar</li>
-                            <li>Redescubierta en 1911 por Hiram Bingham</li>
-                            <li>Ejemplo excepcional de arquitectura inca</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="wonder-card">
-                    <div class="card-image">
-                        <img src="2.jpg" alt="Petra">
-                        <div class="card-overlay"><h5>Petra</h5><p>Jordania</p></div>
-                        <div class="card-number">6</div>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text">Ciudad arqueológica excavada en roca.</p>
-                        <ul class="feature-list">
-                            <li>Capital del reino nabateo</li>
-                            <li>Fundada alrededor del 300 a.C.</li>
-                            <li>Conocida como "la ciudad rosa"</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="wonder-card">
-                    <div class="card-image">
-                        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Taj Mahal">
-                        <div class="card-overlay"><h5>Taj Mahal</h5><p>India</p></div>
-                        <div class="card-number">7</div>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text">Mausoleo de mármol blanco construido por Shah Jahan.</p>
-                        <ul class="feature-list">
-                            <li>Considerado la joya del arte musulmán en India</li>
-                            <li>Combinación de arquitectura persa, islámica e india</li>
-                            <li>Hecho principalmente de mármol blanco</li>
-                        </ul>
-                    </div>
+            
+            <div class="admin-controls">
+                <h4>Gestionar Maravillas Existentes</h4>
+                <div id="admin-wonders-list">
+                    <!-- Las maravillas para administrar se cargarán aquí -->
                 </div>
             </div>
         </div>
@@ -296,7 +231,7 @@
                             <li><i class="fas fa-check"></i> Acceso VIP a todas las maravillas</li>
                             <li><i class="fas fa-check"></i> Hoteles de lujo y resorts boutique</li>
                             <li><i class="fas fa-check"></i> Guías privados y experiencias exclusivas</li>
-                            <li><i class="fas fa-check"></i> Gastronomía gourmet incluida</li>
+                            <li><i class="fas fa-check"></i> Gastonomía gourmet incluida</li>
                             <li><i class="fas fa-check"></i> Traslados en vehículo privado</li>
                         </ul>
                         <button class="btn btn-gold w-100 requires-login">Reservar Ahora</button>
@@ -451,6 +386,94 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+    // ---------- Datos iniciales de las maravillas ----------
+    const initialWonders = [
+        {
+            id: 1,
+            name: "Chichén Itzá",
+            country: "México",
+            image: "1.jpg",
+            description: "Antigua ciudad maya famosa por su pirámide escalonada 'El Castillo'.",
+            features: [
+                "Construida entre los años 800 y 1100 d.C.",
+                "Centro ceremonial y político de la civilización maya",
+                "Declarada Patrimonio de la Humanidad por la UNESCO"
+            ]
+        },
+        {
+            id: 2,
+            name: "Cristo Redentor",
+            country: "Brasil",
+            image: "https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Estatua de Jesús de Nazaret en Río de Janeiro.",
+            features: [
+                "30 metros de altura sobre un pedestal de 8 metros",
+                "Construida entre 1926 y 1931",
+                "Símbolo del cristianismo y de la ciudad de Río de Janeiro"
+            ]
+        },
+        {
+            id: 3,
+            name: "Coliseo Romano",
+            country: "Italia",
+            image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Anfiteatro del Imperio Romano.",
+            features: [
+                "Capacidad para 50,000 espectadores",
+                "Escenario de luchas de gladiadores y espectáculos públicos",
+                "Uno de los monumentos más famosos de la antigüedad clásica"
+            ]
+        },
+        {
+            id: 4,
+            name: "Gran Muralla China",
+            country: "China",
+            image: "https://images.unsplash.com/photo-1518638150340-f706e86654de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Fortificación china construida entre el siglo V a.C. y el siglo XVI.",
+            features: [
+                "Más de 21,000 km de longitud",
+                "Estructura arquitectónica masiva",
+                "Visible desde el espacio (mito popular)"
+            ]
+        },
+        {
+            id: 5,
+            name: "Machu Picchu",
+            country: "Perú",
+            image: "https://images.unsplash.com/photo-1587595431973-160d0d94add1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Antigua ciudad inca en los Andes.",
+            features: [
+                "Ubicada a 2,430 metros sobre el nivel del mar",
+                "Redescubierta en 1911 por Hiram Bingham",
+                "Ejemplo excepcional de arquitectura inca"
+            ]
+        },
+        {
+            id: 6,
+            name: "Petra",
+            country: "Jordania",
+            image: "2.jpg",
+            description: "Ciudad arqueológica excavada en roca.",
+            features: [
+                "Capital del reino nabateo",
+                "Fundada alrededor del 300 a.C.",
+                "Conocida como 'la ciudad rosa'"
+            ]
+        },
+        {
+            id: 7,
+            name: "Taj Mahal",
+            country: "India",
+            image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Mausoleo de mármol blanco construido por Shah Jahan.",
+            features: [
+                "Considerado la joya del arte musulmán en India",
+                "Combinación de arquitectura persa, islámica e india",
+                "Hecho principalmente de mármol blanco"
+            ]
+        }
+    ];
+
     // ---------- Utilidades de almacenamiento y hash ----------
     async function hashPassword(password) {
         const enc = new TextEncoder();
@@ -484,22 +507,129 @@
         return getUsers().find(u => u.email.toLowerCase() === email.toLowerCase());
     }
 
+    // ---------- Gestión de maravillas ----------
+    function getWonders() {
+        try {
+            const stored = JSON.parse(localStorage.getItem('mm_wonders'));
+            return stored && stored.length ? stored : initialWonders;
+        } catch (e) {
+            return initialWonders;
+        }
+    }
+
+    function saveWonders(wonders) {
+        localStorage.setItem('mm_wonders', JSON.stringify(wonders));
+    }
+
+    function addWonder(wonder) {
+        const wonders = getWonders();
+        // Asignar un ID único
+        const newId = wonders.length > 0 ? Math.max(...wonders.map(w => w.id)) + 1 : 1;
+        wonder.id = newId;
+        wonders.push(wonder);
+        saveWonders(wonders);
+        renderWonders();
+        renderAdminWonders();
+        return wonder;
+    }
+
+    function deleteWonder(id) {
+        const wonders = getWonders();
+        const updatedWonders = wonders.filter(w => w.id !== id);
+        saveWonders(updatedWonders);
+        renderWonders();
+        renderAdminWonders();
+    }
+
+    // ---------- Renderizado de maravillas ----------
+    function renderWonders() {
+        const container = document.getElementById('wonders-container');
+        const wonders = getWonders();
+        
+        container.innerHTML = '';
+        
+        wonders.forEach((wonder, index) => {
+            const featuresHtml = wonder.features.map(f => `<li>${escapeHtml(f)}</li>`).join('');
+            
+            const cardHtml = `
+                <div class="col-md-6 col-lg-4">
+                    <div class="wonder-card">
+                        <div class="card-image">
+                            <img src="${escapeHtml(wonder.image)}" alt="${escapeHtml(wonder.name)}">
+                            <div class="card-overlay"><h5>${escapeHtml(wonder.name)}</h5><p>${escapeHtml(wonder.country)}</p></div>
+                            <div class="card-number">${index + 1}</div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">${escapeHtml(wonder.description)}</p>
+                            <ul class="feature-list">
+                                ${featuresHtml}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML += cardHtml;
+        });
+    }
+
+    function renderAdminWonders() {
+        const container = document.getElementById('admin-wonders-list');
+        const wonders = getWonders();
+        
+        container.innerHTML = '';
+        
+        if (wonders.length === 0) {
+            container.innerHTML = '<p>No hay maravillas para mostrar.</p>';
+            return;
+        }
+        
+        wonders.forEach(wonder => {
+            const wonderHtml = `
+                <div class="admin-wonder-item" style="background: rgba(0,0,0,0.2); padding: 15px; margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h5>${escapeHtml(wonder.name)}</h5>
+                        <p class="mb-0">${escapeHtml(wonder.country)}</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-danger" onclick="deleteWonder(${wonder.id})">Eliminar</button>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML += wonderHtml;
+        });
+    }
+
     // ---------- UI: navbar auth area ----------
     const navAuthArea = document.getElementById('nav-auth-area');
 
     function renderNav() {
         const currentEmail = getCurrentUser();
         navAuthArea.innerHTML = '';
+        
+        // Verificar si el usuario actual es administrador
+        const isAdmin = currentEmail && findUserByEmail(currentEmail)?.isAdmin;
+        
+        if (isAdmin) {
+            document.body.classList.add('admin-logged-in');
+        } else {
+            document.body.classList.remove('admin-logged-in');
+        }
+        
         if (currentEmail) {
             const user = findUserByEmail(currentEmail);
             const name = user?.name || currentEmail;
+            const adminBadge = isAdmin ? ' <span class="badge bg-warning text-dark">Admin</span>' : '';
+            
             navAuthArea.innerHTML = `
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-user-circle"></i> ${escapeHtml(name)}
+                        <i class="fas fa-user-circle"></i> ${escapeHtml(name)}${adminBadge}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userDropdown">
                         <li><a class="dropdown-item" href="#perfil" id="view-profile">Ver perfil</a></li>
+                        ${isAdmin ? '<li><a class="dropdown-item" href="#admin">Panel Admin</a></li>' : ''}
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item text-danger" href="#" id="logout-btn">Cerrar sesión</a></li>
                     </ul>
@@ -582,12 +712,16 @@
 
         const pwdHash = await hashPassword(pwd);
         const users = getUsers();
-        users.push({ name, email, passwordHash: pwdHash });
+        
+        // El primer usuario se convierte en administrador
+        const isAdmin = users.length === 0;
+        
+        users.push({ name, email, passwordHash: pwdHash, isAdmin });
         saveUsers(users);
         setCurrentUser(email);
         renderNav();
         authModal.hide();
-        showToast('Registro completado. ¡Bienvenido, ' + name + '!');
+        showToast('Registro completado. ¡Bienvenido, ' + name + '!' + (isAdmin ? ' Eres administrador.' : ''));
         registerForm.reset();
     });
 
@@ -610,7 +744,7 @@
         renderNav();
         authModal.hide();
         loginForm.reset();
-        showToast('Has iniciado sesión como ' + user.name);
+        showToast('Has iniciado sesión como ' + user.name + (user.isAdmin ? ' (Administrador)' : ''));
     });
 
     // ---------- Logout ----------
@@ -637,6 +771,38 @@
         });
     }
 
+    // ---------- Agregar nueva maravilla ----------
+    document.getElementById('add-wonder-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('wonder-name').value.trim();
+        const country = document.getElementById('wonder-country').value.trim();
+        const image = document.getElementById('wonder-image').value.trim();
+        const description = document.getElementById('wonder-description').value.trim();
+        const featuresText = document.getElementById('wonder-features').value.trim();
+        
+        if (!name || !country || !image || !description || !featuresText) {
+            showToast('Por favor, completa todos los campos.');
+            return;
+        }
+        
+        const features = featuresText.split('\n').filter(f => f.trim() !== '');
+        
+        const newWonder = {
+            name,
+            country,
+            image,
+            description,
+            features
+        };
+        
+        addWonder(newWonder);
+        showToast('Maravilla agregada exitosamente: ' + name);
+        
+        // Limpiar el formulario
+        document.getElementById('add-wonder-form').reset();
+    });
+
     // ---------- Toast simple ----------
     function showToast(message = '') {
         const t = document.createElement('div');
@@ -656,16 +822,30 @@
             e.preventDefault();
             const cur = getCurrentUser();
             const user = findUserByEmail(cur);
-            const msg = user ? `Nombre: ${user.name}\nCorreo: ${user.email}` : 'No hay perfil disponible.';
+            const msg = user ? `Nombre: ${user.name}\nCorreo: ${user.email}\n${user.isAdmin ? 'Rol: Administrador' : 'Rol: Usuario'}` : 'No hay perfil disponible.';
             alert(msg);
         }
     });
 
     // ---------- Inicio ----------
     document.addEventListener('DOMContentLoaded', () => {
+        renderWonders();
         renderNav();
         initRequireLoginButtons();
-        // Si quieres que se abra modal automáticamente en ciertas condiciones, puedes hacerlo aquí.
+        
+        // Si no hay usuarios, crear un usuario administrador por defecto
+        const users = getUsers();
+        if (users.length === 0) {
+            // Crear un usuario administrador por defecto
+            const defaultAdmin = {
+                name: 'Administrador',
+                email: 'admin@7maravillas.com',
+                passwordHash: '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', // 'admin' en SHA-256
+                isAdmin: true
+            };
+            users.push(defaultAdmin);
+            saveUsers(users);
+        }
     });
 
     // ---------- Prevención básica: no almacenar contraseñas en texto plano ----------
@@ -673,4 +853,3 @@
     </script>
 </body>
 </html>
-
