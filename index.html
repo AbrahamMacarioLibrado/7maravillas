@@ -231,7 +231,7 @@
                             <li><i class="fas fa-check"></i> Acceso VIP a todas las maravillas</li>
                             <li><i class="fas fa-check"></i> Hoteles de lujo y resorts boutique</li>
                             <li><i class="fas fa-check"></i> Guías privados y experiencias exclusivas</li>
-                            <li><i class="fas fa-check"></i> Gastonomía gourmet incluida</li>
+                            <li><i class="fas fa-check"></i> Gastronomía gourmet incluida</li>
                             <li><i class="fas fa-check"></i> Traslados en vehículo privado</li>
                         </ul>
                         <button class="btn btn-gold w-100 requires-login">Reservar Ahora</button>
@@ -392,7 +392,7 @@
             id: 1,
             name: "Chichén Itzá",
             country: "México",
-            image: "1.jpg",
+            image: "https://images.unsplash.com/photo-1518638150340-f706e86654de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
             description: "Antigua ciudad maya famosa por su pirámide escalonada 'El Castillo'.",
             features: [
                 "Construida entre los años 800 y 1100 d.C.",
@@ -452,7 +452,7 @@
             id: 6,
             name: "Petra",
             country: "Jordania",
-            image: "2.jpg",
+            image: "https://images.unsplash.com/photo-1555400111-6c2d727acf64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
             description: "Ciudad arqueológica excavada en roca.",
             features: [
                 "Capital del reino nabateo",
@@ -730,6 +730,35 @@
         e.preventDefault();
         const email = document.getElementById('login-email').value.trim().toLowerCase();
         const pwd = document.getElementById('login-password').value;
+        
+        // VERIFICACIÓN DE CREDENCIALES ADMIN HARCODEADAS - FUNCIONA EN GITHUB PAGES
+        if (email === 'admin@7maravillas.com' && pwd === 'admin') {
+            const users = getUsers();
+            let user = findUserByEmail(email);
+            
+            // Si el usuario admin no existe, crearlo automáticamente
+            if (!user) {
+                const pwdHash = await hashPassword(pwd);
+                user = {
+                    name: 'Administrador',
+                    email: email,
+                    passwordHash: pwdHash,
+                    isAdmin: true
+                };
+                users.push(user);
+                saveUsers(users);
+                console.log('Usuario administrador creado automáticamente');
+            }
+            
+            setCurrentUser(email);
+            renderNav();
+            authModal.hide();
+            loginForm.reset();
+            showToast('Has iniciado sesión como Administrador');
+            return;
+        }
+        
+        // Login normal para otros usuarios
         const user = findUserByEmail(email);
         if (!user) {
             authAlert.innerHTML = alertHtml('danger','Usuario no encontrado.');
@@ -830,26 +859,35 @@
     // ---------- Inicio ----------
     document.addEventListener('DOMContentLoaded', () => {
         renderWonders();
-        renderNav();
         initRequireLoginButtons();
         
-        // Si no hay usuarios, crear un usuario administrador por defecto
+        // VERIFICACIÓN INICIAL PARA GITHUB PAGES
         const users = getUsers();
-        if (users.length === 0) {
-            // Crear un usuario administrador por defecto
-            const defaultAdmin = {
-                name: 'Administrador',
-                email: 'admin@7maravillas.com',
-                passwordHash: '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', // 'admin' en SHA-256
-                isAdmin: true
-            };
-            users.push(defaultAdmin);
-            saveUsers(users);
+        const adminExists = users.some(user => user.email === 'admin@7maravillas.com');
+        
+        if (!adminExists) {
+            console.log('Sistema listo: El usuario administrador se creará automáticamente al primer login');
         }
+        
+        renderNav();
     });
 
-    // ---------- Prevención básica: no almacenar contraseñas en texto plano ----------
-    // Nota: localStorage no es seguro para datos sensibles en producción. Esto es para demo/sin backend.
+    // ---------- Función de emergencia para recrear admin ----------
+    function recreateAdmin() {
+        const users = getUsers();
+        const filteredUsers = users.filter(user => user.email !== 'admin@7maravillas.com');
+        
+        const defaultAdmin = {
+            name: 'Administrador',
+            email: 'admin@7maravillas.com',
+            passwordHash: '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918',
+            isAdmin: true
+        };
+        
+        filteredUsers.push(defaultAdmin);
+        saveUsers(filteredUsers);
+        showToast('Usuario administrador recreado. Usa: admin@7maravillas.com / admin');
+    }
     </script>
 </body>
 </html>
